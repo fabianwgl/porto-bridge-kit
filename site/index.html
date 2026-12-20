@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponte Luís I plywood kit</title>
+<meta name="claude:search" content="A laser-cut wooden puzzle kit of the Ponte Luís I arch bridge in Porto. Watch a 3D assembly animation where 100 parts fly off three plywood boards and slot together, turn and pull apart the model, set ply thickness and laser kerf, and save the cutting boards as SVG or DXF and the 3D model as GLB or STL. Pale wood model on an azulejo-blue stage. Also known as a 3D wooden puzzle, mechanical model kit or laser cut template.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1830);--ink:light-dark(#0f2444,#eaf1fb);--soft:light-dark(#4a5d7c,#a9bbd6);--line:light-dark(#c9d6e8,#2a4064);--blue:#2360a8;--deep:#123a70;--red:#f0432c;--zone:light-dark(#e3edf9,#12264a);--wood:#ecd3a2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,56px)}h2{font-size:clamp(28px,3.2vw,42px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;background:var(--zone);color:var(--ink)}
+button:hover{filter:brightness(1.07)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.red{background:var(--red);color:#fff}
+#stage{position:relative;height:min(100svh,900px);min-height:560px;background:radial-gradient(ellipse 75% 70% at 50% 46%,#4f8fd0,#2a68b0 62%,#1d5397);color:#fff;overflow:hidden}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}#view:active{cursor:grabbing}
+#head{position:absolute;left:max(16px,3vw);top:clamp(16px,3vw,32px);right:16px;pointer-events:none}
+#head p{margin-top:6px;font-size:17px;max-width:40ch}
+#panel{position:absolute;left:max(16px,3vw);right:max(16px,3vw);bottom:16px;display:grid;gap:10px}
+#say{max-width:560px;min-height:76px;align-self:end}#say b{font:800 24px/1.1 "Sofia Sans Condensed","Arial Narrow",sans-serif;display:block}#say span{display:block;margin-top:3px}
+#bar{display:flex;gap:8px;align-items:center;background:#0f3263;border-radius:10px;padding:8px}
+#bar button{background:#24548f;color:#fff;padding:8px 14px}#bar button.red{background:var(--red)}#bar button[aria-pressed=true]{background:#fff;color:#0f3263}
+#track{position:relative;flex:1;height:44px}
+#ticks{position:absolute;inset:0;display:flex;gap:2px;align-items:center;pointer-events:none}#ticks i{height:10px;background:#3c6ca8;border-radius:2px;overflow:hidden}#ticks i b{display:block;height:100%;background:#fff;width:0}
+#time{position:absolute;inset:0;width:100%;height:44px;margin:0;opacity:0;cursor:pointer}#track:focus-within{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+#head,#say{transition:opacity .25s}.free #head,.free #say{opacity:0}
+#load{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;pointer-events:none}
+#tabs{display:flex;gap:4px;background:#0f3263;padding:6px max(10px,3vw) 0}#tabs button{background:none;color:#cfe0f5;border-radius:8px 8px 0 0;padding:8px 18px}#tabs button[aria-selected=true]{background:#1f5698;color:#fff}
+.guide #stage{height:calc(min(100svh,920px) - 50px)}
+#gp{position:absolute;right:max(16px,3vw);top:16px;width:330px;max-height:calc(100% - 108px);overflow:auto;background:#0f3263;border-radius:10px;padding:16px;display:grid;gap:8px;align-content:start}
+#gstep{font-size:15px;color:#cfe0f5}#gtitle{font:800 28px/1.08 "Sofia Sans Condensed","Arial Narrow",sans-serif;text-wrap:balance}#gface{font-weight:700}#gface:empty{display:none}
+#gfig{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}#gpart b{font:800 24px/1 "Sofia Sans Condensed",sans-serif;margin-right:4px}#gpart span{font-size:15px;color:#cfe0f5}
+#gdraw,#gmap{background:var(--wood);border-radius:6px;color:#0f2444}#gdraw svg{display:block;width:100%;height:112px}#gmap svg{display:block;width:100%;height:176px}#gmap{position:relative}#gmap span{position:absolute;left:8px;top:6px;font-weight:700;font-size:14px;background:#fff;padding:0 8px;border-radius:4px}
+#gdraw .f{fill:#f8e8c8;stroke:#7a4a25;stroke-width:1.2;vector-effect:non-scaling-stroke}#gdraw .e{fill:none;stroke:#7a4a25;stroke-width:1;vector-effect:non-scaling-stroke}#gmap .f{fill:#f8e8c8;stroke:#b98d55;stroke-width:.6}#gmap .on{fill:#f0432c;fill-rule:evenodd;stroke:#f0432c;stroke-width:1.6}
+#gbar{display:flex;gap:8px;align-items:center;background:#0f3263;border-radius:10px;padding:8px}#gbar button{background:#24548f;color:#fff;padding:8px 14px}#gbar #gnext{background:var(--red);min-width:110px}#gbar button[aria-pressed=true]{background:#fff;color:#0f3263}#gslide{flex:1;accent-color:#fff;height:44px;margin:0}#gpos{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gl{list-style:none;margin:0;padding:0;columns:3 290px;column-gap:32px}#gl>li{break-inside:avoid-column;margin:0 0 22px}#gl ol{list-style:none;margin:6px 0 0;padding:0}#gl button{background:none;padding:6px 4px;width:100%;text-align:left;display:flex;gap:10px;font-weight:400;border-top:1px solid var(--line);border-radius:0}#gl i{font-style:normal;font-weight:700;color:var(--red);min-width:28px;font-variant-numeric:tabular-nums}#gl .done{color:var(--soft)}#gl [aria-current]{background:var(--zone);font-weight:700}
+.band{padding:clamp(32px,4.5vw,68px) max(16px,4vw)}.in{max-width:1240px;margin:0 auto;display:grid;gap:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+figure{margin:0;display:grid;gap:8px}figure svg{width:100%;height:auto;display:block;background:var(--wood);border-radius:3px}
+figcaption{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}figcaption span{flex:1 1 120px}
+svg .p{cursor:pointer}svg .p>.f{fill:#f8e8c8;stroke:#d9291a;stroke-width:.35}svg .p>.e{fill:none;stroke:#2b50d8;stroke-width:.3}svg .p:hover>.f{fill:#fff}svg .p.on>.f{fill:#f0432c;stroke:#8c1508}svg .p.on>.e{stroke:#fff}
+#tools{background:var(--blue);color:#fff}#tools .in{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+label{display:grid;gap:6px;font-weight:700}label output{font:800 34px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}label small,.note{font-weight:400;font-size:15px}
+#tools input{width:100%;accent-color:#fff;height:44px;margin:0}#tools select{height:44px;border:0;border-radius:6px;background:#fff;color:#0f2444;padding:0 10px;font-size:16px}
+#steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:0 28px}
+#steps li{border-top:2px solid var(--line);padding:14px 0 18px;display:grid;gap:6px;align-content:start}
+#steps button{background:none;padding:0;text-align:left;display:flex;gap:10px;align-items:baseline;min-height:44px}#steps button i{font-style:normal;color:var(--red);font:800 26px/1 "Sofia Sans Condensed",sans-serif}#steps li.now{border-color:var(--red)}
+#steps small{font-size:14px;color:var(--soft)}
+#shop{background:var(--zone)}
+#real{background:var(--bg)}#real .in{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px}
+table{border-collapse:collapse;width:100%}td,th{padding:9px 8px 9px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}td:nth-child(n+2){font-weight:700;white-space:nowrap}
+ul{margin:0;padding-left:20px;display:grid;gap:7px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f2444;color:#fff;padding:12px 18px;border-radius:8px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}#toast.on{opacity:1}
+[hidden]{display:none!important}
+@media(max-width:860px){.guide #stage{height:auto;min-height:0;overflow:visible}.guide #view{position:relative;height:46svh}#gp{position:static;width:auto;max-height:none;border-radius:0;padding:14px 16px}#gfig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#gpart{grid-column:1/-1}#gdraw svg{height:120px}.guide #panel{position:sticky;left:0;right:0;bottom:0;z-index:3}#gbar{flex-wrap:wrap;border-radius:0}#gbar button,#gbar #gnext{flex:1 1 20%;min-width:0;padding:8px 4px}#gbar #gnext{flex-grow:1.5}#gslide{order:-2;flex:1 1 calc(100% - 140px)}#gpos{order:-1}#gmap svg{height:120px}#boards,#tools .in,#real .in{grid-template-columns:minmax(0,1fr)}#stage{height:min(88svh,720px)}}
+@media(max-width:620px){#bar{flex-wrap:wrap}#track{order:-1;flex:1 0 100%}#bar button{flex:1;padding:8px 6px}#head p{font-size:16px}#stage{height:min(84svh,640px);min-height:520px}#say{min-height:100px}#say b{font-size:21px}}
+</style></head><body>
+<div id="tabs" role="tablist" aria-label="Views"><button id="tabKit" role="tab" aria-selected="true" aria-controls="kitPage">The kit</button><button id="tabGuide" role="tab" aria-selected="false" aria-controls="guidePage" tabindex="-1">Build guide</button></div>
+<section id="stage" aria-label="3D model and assembly animation">
+  <canvas id="view" role="img" aria-label="3D view of the wooden bridge model"></canvas>
+  <div id="load">Cutting 100 parts…</div>
+  <div id="head"><h1>Ponte Luís I plywood kit</h1><p>100 laser-cut parts from three 400 × 300 mm boards. 65 cm long, scale 1:500.</p></div>
+  <aside id="gp" hidden><div id="gstep"></div><div aria-live="polite"><div id="gtitle" role="heading" aria-level="2"></div><p id="gtext" style="margin-top:8px"></p></div><p id="gface"></p>
+    <div id="gfig"><div id="gpart"></div><div id="gdraw"></div><div id="gmap"></div></div></aside>
+  <div id="panel">
+    <div id="say" aria-live="polite"><b>Finished model</b><span>Drag to turn it, pinch or Ctrl + scroll to zoom. Press play to build it from the flat boards.</span></div>
+    <div id="bar">
+      <button id="play" class="red">Play</button>
+      <button id="prev" aria-label="Previous step">Back</button><button id="next" aria-label="Next step">Next</button>
+      <div id="track"><div id="ticks"></div><input id="time" type="range" min="0" max="1000" value="1000" step="1" aria-label="Assembly progress"></div>
+      <button id="speed" aria-label="Playback speed">1×</button>
+      <button id="apart" aria-pressed="false">Pull apart</button><button id="reset" hidden>Reset view</button>
+    </div>
+    <div id="gbar" hidden><button id="gback">Back</button><button id="gnext">Next</button><button id="gagain">Show again</button><button id="gplay" aria-pressed="false">Play all</button><input id="gslide" type="range" min="0" max="113" value="0" aria-label="Move"><span id="gpos"></span></div>
+  </div>
+</section>
+<main id="kitPage" role="tabpanel" aria-labelledby="tabKit"><section class="band"><div class="in">
+  <div style="display:grid;gap:10px"><h2>Three boards to cut</h2><p>Red lines cut through, blue lines engrave. Every part carries its number where there is room. Press a part to find it in the model.</p><p id="pick" class="note" aria-live="polite">Nothing selected.</p>
+  <div class="row" id="saves"><button class="red" data-save="all">Save everything (ZIP)</button><button data-save="glb">3D model, GLB in ZIP</button><button data-save="stl">3D model, STL</button><button data-save="dxf">Boards, DXF in ZIP</button></div></div>
+  <div id="boards"></div>
+</div></section>
+<section class="band" id="tools"><div class="in">
+  <label>Ply thickness<output id="tO">3.00 mm</output><input id="t" type="range" min="2.7" max="3.3" step="0.05" value="3"><small>Measure your board with a caliper. "3 mm" ply is often 2.8 to 3.2. All slots, tabs and the 3D model follow this number.</small></label>
+  <label>Laser kerf<output id="kO">0.15 mm</output><input id="k" type="range" min="0" max="0.3" step="0.01" value="0.15"><small>The width the beam burns away. Lines are already shifted by half of it. Set 0 if your laser software compensates.</small></label>
+  <label>Slot fit<select id="fit"><option value="0">Tight, press in</option><option value="0.05" selected>Normal</option><option value="0.12">Loose, with glue</option></select><small>Cut the fit test first. Use the slot that holds the tab without force, then set the thickness to its number.</small><button data-save="test" style="justify-self:start;margin-top:4px">Fit test, SVG</button></label>
+</div></section>
+<section class="band" id="shop"><div class="in"><div style="display:grid;gap:10px"><h2>Have it cut by a shop</h2><p>Expect 1 to 2.5 hours of laser time for the three boards. That is calculated from 56 m of cutting and 30 m of engraving at 8 to 30 mm/s, not measured on a machine.</p><p>Tell the shop: red cuts, blue engraves, and the lines already include the kerf set above.</p></div></div></section>
+<section class="band"><div class="in"><div style="display:grid;gap:14px;justify-items:start"><h2>Build it in 16 steps</h2><button class="red" data-guide>Open the build guide, one part at a time</button></div><ol id="steps"></ol></div></section>
+<section class="band" id="real"><div class="in">
+  <div style="display:grid;gap:14px;align-content:start"><h2>Real bridge, real proportions</h2>
+  <table><thead><tr><th>Feature</th><th>Bridge</th><th>Model</th></tr></thead><tbody>
+  <tr><td>Arch span</td><td>172 m</td><td>344 mm</td></tr><tr><td>Arch rise</td><td>45 m</td><td>90 mm</td></tr>
+  <tr><td>Arch depth at the crown, from photos</td><td>about 7 m</td><td>15 mm</td></tr><tr><td>Support spacing, from photos</td><td>about 36.5 m</td><td>73 mm</td></tr>
+  <tr><td>Upper deck truss, from photos</td><td>about 6.5 m</td><td>13 mm</td></tr><tr><td>Upper deck length</td><td>385 to 395 m</td><td>620 mm, shortened</td></tr></tbody></table>
+  <p class="note">Span and rise: <a href="https://pt.wikipedia.org/wiki/Ponte_de_D._Lu%C3%ADs_(Porto)">Portuguese Wikipedia</a>. Deck length: sources disagree, <a href="https://en.wikipedia.org/wiki/Dom_Lu%C3%ADs_I_Bridge">395.25 m</a> or 385.25 m. The rest is measured from public side-view photos on Wikimedia Commons.</p></div>
+  <div style="display:grid;gap:14px;align-content:start"><h3>Simplified for plywood</h3>
+  <ul><li>The approach decks are shortened and both shores are symmetric.</li><li>The upper deck is far too wide: 44 mm is 22 m at this scale. Joints in 3 mm ply need the room.</li><li>The two arch ribs stand parallel. On the bridge they lean.</li><li>Railings, masts and tram are oversized, so they survive cutting.</li></ul>
+  <h3>Checked, and not checked</h3>
+  <ul><li>Every part was test-assembled in software at 2.7, 3.0 and 3.3 mm: no two parts overlap, and all 113 moves of the build guide are free from start to end.</li><li>A second, independent review tried parts turned and flipped. Parts that fitted the wrong way round were changed, or now carry a letter: L left, R right, F front, B back.</li><li>The thinnest strips are 1.4 mm, around the tram windows. Use 3 mm basswood or birch ply, and go slowly on the arch lattice.</li><li>Glue the round keys, the name plate, sails, tram and masts. The other joints press in. The upper deck rests on the towers by its own weight.</li><li>It has not been cut in real wood yet. Cut the fit test before the three boards.</li></ul></div>
+</div></section>
+</main>
+<main id="guidePage" role="tabpanel" aria-labelledby="tabGuide" hidden><section class="band"><div class="in"><h2>Every move, in order</h2><p>Press a move to see it. Your place is kept in this browser.</p><ol id="gl"></ol></div></section></main>
+<div id="toast" role="status"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
+<script src="kit.js"></script><script src="layout.js"></script><script src="guide.js"></script>
+<script src="app.js"></script>
+</body></html>

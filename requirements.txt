@@ -1,0 +1,8 @@
+shapely
+manifold3d
+ezdxf
+trimesh
+numpy
+scipy
+pillow
+playwright

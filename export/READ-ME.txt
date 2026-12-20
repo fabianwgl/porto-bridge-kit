@@ -1,0 +1,40 @@
+PONTE LUÍS I PLYWOOD KIT
+Boards: 3 pieces, 400 x 300 mm, 3.00 mm ply. Kerf in the files: 0.15 mm (lines already shifted by half).
+Red or CUT layers: cut through, inside lines first. Blue or ENGRAVE layer: engrave.
+Units: millimetres. The board edge is not drawn: in the DXF of board 1 the cut lines span about 392.5 x 288.8 mm.
+No part sits inside the waste of another part, so inside lines can always go first.
+Letters after a part number: L left, R right, F front, B back, seen from the name plate side.
+Cut fit-test.svg first.
+
+1. Join the base
+   Lay river tile B1 with the two name plate slots towards you. Press B2L onto the left end and B2R onto the right. Glue the round keys.
+2. Start the arch
+   Lay one rib A1 flat, top of the arch away from you. Stand the frames H1 and H2, the braces A2 and the crown brace A3 in its slots.
+3. Close the arch
+   Press the second rib A1 over all thirteen pairs of tabs. Start at the crown, then work out to both ends.
+4. Thread the road trusses
+   Leave the arch lying. Slide both L1 trusses through the hanger loops, then pull their notches onto the hanger feet.
+5. Slide in the road
+   Feed the road deck L2 through the same loops, above the trusses, and press it onto their tabs.
+6. Build the stone piers
+   For each pier, lay P1 flat with its bricks down. Stand two sides P3 in it, bricks out, close with P2, then press the cap P4 on top.
+7. Lock the arch to the piers
+   Stand the arch up and hold it. Slide a pier over each end of the road until the rib tabs enter portal P1.
+8. Build the two shores
+   Lay back wall S1B flat, engraving down. Stand the abutment S4, the outer pier S3 and the quay road S5L in it. Close with front wall S1F. Porto is on the left. Build Gaia, on the right, the same way with S2B, S5R and S2F.
+9. Seat the shores
+   Lower both shores into the base, then press a platform S6 on each step. Do this before the arch: the pier caps would block the quay road.
+10. Set the arch on the base
+   Hold both piers and lower the whole arch. The eight pier tabs drop into the two shore tiles.
+11. Raise the four towers
+   Press two leaning sides onto each core. Tall towers T1 and T2 go on the piers, short ones T3 and T4 on the platforms.
+12. Join the upper trusses
+   Key the approach trusses U2 to the middle trusses U1 and glue the four keys flat on the table. Then drop nine crossbeams U3 into the top notches.
+13. Lower the upper deck
+   The trusses sit on the tower tops, the hanger frames and the abutments, all at the same time.
+14. Lay the deck
+   Press D1, D2L on the left and D2R on the right onto the truss tabs. The row of small mast slots goes along the back edge.
+15. Rails, tram and masts
+   Add railings R1 and R2 and the two tram halves V1. The twelve masts M1 go last, because their arms hang over the tram. A drop of glue holds each mast.
+16. Boats and name plate
+   Stack hulls K1 and K2, pin each stack with its sail K3, then stand up the name plate N1.

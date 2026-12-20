@@ -1,0 +1,15 @@
+{
+  "name": "porto-bridge-kit",
+  "version": "1.0.0",
+  "description": "Laser-cut plywood model of the Dom Luís I bridge: parametric geometry, 3D page, checks and cut files",
+  "scripts": {
+    "start": "cd site && python3 -m http.server 8791"
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "commonjs",
+  "dependencies": {
+    "clipper-lib": "^6.4.2",
+    "three": "^0.170.0"
+  },
+  "private": true
+}
